@@ -120,7 +120,6 @@ export function PipPage({ url, go }: { url: string; go: Go }) {
         <table className="mt-2 text-[12px]">
           <tbody>
             <tr><td className="pr-3 font-bold text-[#2e1a6a]">based in</td><td>{PROFILE.location}</td></tr>
-            <tr><td className="pr-3 font-bold text-[#2e1a6a]">est.</td><td>{PROFILE.since}</td></tr>
             <tr><td className="pr-3 font-bold text-[#2e1a6a]">status</td><td>{PROFILE.openToWork ? 'open to work' : 'busy building'}</td></tr>
             <tr><td className="pr-3 font-bold text-[#2e1a6a]">website</td><td><button className="pip-link" onClick={() => go(PROFILE.website)}>rohitvince.in</button></td></tr>
           </tbody>

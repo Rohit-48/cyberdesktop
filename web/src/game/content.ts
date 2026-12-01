@@ -7,7 +7,6 @@ export const PROFILE = {
   roles: ['web engineer', 'rust tinkerer', 'cs student', 'ui nerd', 'nixos enjoyer'],
   bio: 'Full-stack developer obsessed with web engineering, modern JS frameworks and backend systems. I build clean, scalable products with great DX, and a little bit of chaos.',
   location: 'India',
-  since: 2004,
   openToWork: true,
   website: 'https://rohitvince.in',
   resume: 'https://rohitvince.in/documents/uResume.pdf',
