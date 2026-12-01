@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@theme {
+  --font-pixel: ui-monospace, "Cascadia Mono", "Consolas", "Courier New", monospace;
+  --color-ink: #0b0718;
+  --color-neon: #40d8ff;
+  --color-hot: #ff40c0;
+  --color-amber: #ffb030;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: var(--color-ink);
+  overscroll-behavior: none;
+}
+
+.pixelated {
+  image-rendering: pixelated;
+}
+
+/* ------------------------------------------------------------------ PIP OS */
+.pip-crt { border-radius: 2.2% / 2.6%; box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.6); }
+.pip-os { font-family: "Tahoma", "Verdana", "Segoe UI", sans-serif; font-size: 12px; color: #1a1030; }
+.pip-scanlines {
+  background:
+    repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0) 0, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0.13) 3px),
+    radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, 0.45) 100%);
+  mix-blend-mode: multiply;
+}
+.pip-wallpaper {
+  background:
+    radial-gradient(circle at 75% 20%, rgba(255, 64, 192, 0.25), transparent 45%),
+    linear-gradient(160deg, #2e1a6a 0%, #3a2a8a 45%, #1a6a7a 100%);
+}
+.pip-icon {
+  display: flex; flex-direction: column; align-items: center; gap: 3px; width: 68px; padding: 4px 2px;
+  color: white; font-size: 11px; text-shadow: 1px 1px 0 #000; border: 1px dotted transparent; cursor: default;
+}
+.pip-icon-on span { background: #2e1a6a; outline: 1px dotted #ffd040; }
+.pip-icon:focus-visible { outline: 1px dotted #ffd040; }
+
+/* bevel helpers: raised / sunken */
+.pip-window, .pip-btn, .pip-taskbar, .pip-start, .pip-dialog, .pip-dropdown {
+  background: #d8ccb0;
+  box-shadow: inset -1px -1px 0 #5a5040, inset 1px 1px 0 #fffaf0, inset -2px -2px 0 #9a8f78, inset 2px 2px 0 #ece4d0;
+}
+.pip-window { padding: 3px; }
+.pip-titlebar { background: linear-gradient(90deg, #2e1a6a, #6a4ac0); color: #fff; }
+.pip-titlebar-idle { background: linear-gradient(90deg, #6a6478, #9a94a8); color: #e8e4f0; }
+.pip-titlebar:active { cursor: grabbing; }
+.pip-tbtn {
+  width: 18px; height: 16px; line-height: 12px; font-size: 12px; color: #1a1030; background: #d8ccb0;
+  box-shadow: inset -1px -1px 0 #5a5040, inset 1px 1px 0 #fffaf0;
+}
+.pip-tbtn:active { box-shadow: inset 1px 1px 0 #5a5040, inset -1px -1px 0 #fffaf0; }
+.pip-resize { background: linear-gradient(135deg, transparent 50%, #9a8f78 50%, #9a8f78 60%, transparent 60%, transparent 70%, #9a8f78 70%, #9a8f78 80%, transparent 80%); }
+.pip-btn { min-height: 22px; font-size: 12px; color: #1a1030; }
+.pip-btn:active:not(:disabled), .pip-btn-on {
+  box-shadow: inset 1px 1px 0 #5a5040, inset -1px -1px 0 #fffaf0, inset 2px 2px 0 #9a8f78;
+  background: #cfc2a4;
+}
+.pip-btn:disabled { color: #9a8f78; }
+.pip-input, .pip-textarea {
+  background: #fff; color: #1a1030; padding: 2px 4px; outline: none;
+  box-shadow: inset 1px 1px 0 #5a5040, inset -1px -1px 0 #fffaf0, inset 2px 2px 0 #9a8f78;
+}
+.pip-textarea { font-family: "Consolas", "Courier New", monospace; resize: none; padding: 4px 6px; margin: 2px; }
+.pip-input:focus, .pip-textarea:focus { box-shadow: inset 1px 1px 0 #5a5040, inset 2px 2px 0 #6a4ac0; }
+.pip-menubtn { padding: 1px 6px; }
+.pip-menubtn:hover, .pip-menubtn-on { background: #2e1a6a; color: #fff; }
+.pip-dropdown { min-width: 160px; padding: 3px; }
+.pip-menuitem { display: flex; justify-content: space-between; gap: 12px; width: 100%; padding: 3px 8px; text-align: left; }
+.pip-menuitem:hover { background: #2e1a6a; color: #fff; }
+.pip-dialog { padding: 6px; }
+.pip-dialog-title { background: linear-gradient(90deg, #2e1a6a, #6a4ac0); color: #fff; font-weight: bold; padding: 2px 6px; margin: -3px -3px 6px; }
+.pip-taskbar { box-shadow: inset 0 1px 0 #fffaf0, inset 0 2px 0 #ece4d0; }
+.pip-tray {
+  height: 22px; padding: 0 8px; font-size: 11px;
+  box-shadow: inset 1px 1px 0 #9a8f78, inset -1px -1px 0 #fffaf0;
+}
+.pip-start { display: flex; padding: 3px; }
+.pip-start-side {
+  writing-mode: vertical-rl; transform: rotate(180deg); background: linear-gradient(0deg, #2e1a6a, #ff40c0);
+  color: #fff; font-weight: bold; letter-spacing: 0.3em; padding: 6px 3px; font-size: 13px;
+}
+.pip-lcd { background: #04060c; color: #9ee8ff; font-family: "Consolas", monospace; padding: 6px; box-shadow: inset 2px 2px 0 #000, inset -1px -1px 0 #3a3448; }
+.pip-marquee-run { display: inline-block; padding-left: 100%; animation: pip-marquee 9s linear infinite; }
+@keyframes pip-marquee { to { transform: translateX(-100%); } }
+.pip-range { accent-color: #6a4ac0; }
+.pip-web { background: #fffdf4 repeating-linear-gradient(45deg, transparent 0 18px, rgba(106, 74, 192, 0.04) 18px 19px); font-family: "Times New Roman", serif; color: #1a1030; }
+.pip-link { color: #1a3ad8; text-decoration: underline; }
+.pip-link:visited { color: #6a1a8a; }
+.pip-bookmark { border: 2px outset #d8ccb0; background: #f4eedc; padding: 4px 6px; font-family: Tahoma, sans-serif; font-size: 11px; }
+.pip-bookmark:hover { background: #fff4c0; }
+.pip-card { border: 1px solid #c8bca0; background: #fffaf0; padding: 6px 8px; font-family: Tahoma, sans-serif; }
+.pip-loading { background: linear-gradient(90deg, #40e0ff, #ff40c0, #40e0ff); background-size: 200% 100%; animation: pip-load 1s linear infinite; }
+@keyframes pip-load { to { background-position: -200% 0; } }
+
+/* ------------------------------------------------------------------ v2 additions */
+.pip-window-focus { box-shadow: inset -1px -1px 0 #5a5040, inset 1px 1px 0 #fffaf0, inset -2px -2px 0 #9a8f78, inset 2px 2px 0 #ece4d0, 0 6px 18px rgba(10, 4, 30, 0.45); }
+.pip-popup {
+  background: #d8ccb0;
+  box-shadow: inset -1px -1px 0 #5a5040, inset 1px 1px 0 #fffaf0, inset -2px -2px 0 #9a8f78, inset 2px 2px 0 #ece4d0, 2px 4px 10px rgba(0, 0, 0, 0.35);
+  padding: 3px;
+}
+.pip-wall-dusk {
+  background:
+    radial-gradient(circle at 75% 20%, rgba(255, 64, 192, 0.25), transparent 45%),
+    linear-gradient(160deg, #2e1a6a 0%, #3a2a8a 45%, #1a6a7a 100%);
+}
+.pip-wall-grid {
+  background:
+    linear-gradient(transparent 63%, rgba(255, 64, 192, 0.0) 63%),
+    repeating-linear-gradient(90deg, rgba(64, 216, 255, 0.35) 0 1px, transparent 1px 40px) 0 63% / 100% 37% no-repeat,
+    repeating-linear-gradient(0deg, rgba(64, 216, 255, 0.35) 0 1px, transparent 1px 22px) 0 100% / 100% 37% no-repeat,
+    radial-gradient(circle at 50% 63%, #ffd040 0 60px, #ff5aa0 61px 70px, transparent 71px),
+    linear-gradient(180deg, #120424 0%, #5a1a6a 63%, #0a0218 63%);
+}
+.pip-wall-ocean {
+  background:
+    radial-gradient(circle at 30% 25%, rgba(122, 232, 255, 0.25), transparent 40%),
+    linear-gradient(180deg, #0a3a5a 0%, #06243e 60%, #021020 100%);
+}
+.pip-tab {
+  display: flex; align-items: center; gap: 2px; max-width: 150px; min-width: 70px; height: 22px; padding: 0 4px 0 8px;
+  font-size: 11px; cursor: default; background: #c8bca0;
+  box-shadow: inset 1px 1px 0 #fffaf0, inset -1px 0 0 #5a5040;
+}
+.pip-tab-on { background: #e4dac2; height: 24px; font-weight: bold; }
+.pip-bm { padding: 1px 6px; white-space: nowrap; }
+.pip-bm:hover { background: #2e1a6a; color: #fff; }
+.pip-menuitem { width: 100%; }
+.pip-feature {
+  background: #fffaf0; border: 2px solid #2e1a6a; box-shadow: 3px 3px 0 #ff40c0; padding: 8px 10px;
+}
+.pip-badge {
+  display: inline-block; background: #ffd040; color: #1a1030; border: 1px solid #1a1030; padding: 0 4px;
+  font: bold 10px Tahoma, sans-serif; text-transform: uppercase; letter-spacing: 0.05em;
+}
+.pip-chip {
+  background: #e8e0ff; color: #2e1a6a; border: 1px solid #b8a8e8; padding: 0 5px; font: 10px Tahoma, sans-serif;
+}
+.pip-status { display: inline-block; font: 10px Tahoma, sans-serif; color: #8a6a10; white-space: nowrap; }
+.pip-status-live { color: #1a8a40; }
+.pip-h2 { font: bold 13px Tahoma, sans-serif; color: #2e1a6a; letter-spacing: 0.08em; text-transform: uppercase; }

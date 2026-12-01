@@ -1,0 +1,26 @@
+{
+  "position": [
+    0.0,
+    1.0,
+    1.62
+  ],
+  "quaternion": [
+    0.02019,
+    0.0,
+    0.0,
+    0.999796
+  ],
+  "target": [
+    0.0,
+    1.08,
+    -0.36
+  ],
+  "fov": 28.4093,
+  "fovHorizontal": 48.4555,
+  "aspect": 1.7777777777777777,
+  "near": 0.05000000074505806,
+  "far": 20.0,
+  "focalLengthMm": 40.0,
+  "sensorWidthMm": 36.0,
+  "note": "Y-up (three.js). fov is vertical degrees for a 16:9 frame (three.js PerspectiveCamera.fov)."
+}
